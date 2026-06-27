@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Maple Pang</title>
+    <link rel="stylesheet" href="./style.css?v=20260627-logo-bg" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="game-panel" aria-label="Maple Pang game">
+        <div class="topbar">
+          <div class="brand-copy">
+            <h1 class="brand-title" aria-label="Maple Pang"></h1>
+          </div>
+          <div class="top-actions">
+            <button id="muteButton" class="icon-button" type="button" aria-label="Mute sound" title="Mute">♪</button>
+            <button id="pauseButton" class="icon-button" type="button" aria-label="Pause game" title="Pause">||</button>
+          </div>
+        </div>
+
+        <div class="game-hud" aria-label="Game status">
+          <div class="next-box">
+            <span>NEXT</span>
+            <div id="next" class="next-preview" role="img" aria-label="Next piece preview"></div>
+          </div>
+          <dl class="stats">
+            <div>
+              <dt data-i18n="hudScore">점수</dt>
+              <dd id="score">0</dd>
+            </div>
+            <div>
+              <dt data-i18n="hudStage">스테이지</dt>
+              <dd id="level">1</dd>
+            </div>
+            <div>
+              <dt data-i18n="hudTarget">처치</dt>
+              <dd id="target">0/0</dd>
+            </div>
+            <div>
+              <dt data-i18n="hudShots">발사</dt>
+              <dd id="shotsLeft">0</dd>
+            </div>
+            <div>
+              <dt data-i18n="hudSkill">스킬</dt>
+              <dd id="power">0%</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="stage-wrap">
+          <canvas id="game" width="1440" height="2560" aria-label="Game board"></canvas>
+          <div id="effectLayer" class="effect-layer" aria-hidden="true"></div>
+          <div id="bossHud" class="boss-hud hidden" aria-live="polite">
+            <span>BOSS HP</span>
+            <div class="boss-hp-track"><i id="bossHpFill"></i></div>
+            <strong id="bossHpText">0 / 0</strong>
+          </div>
+          <div id="gameToast" class="game-toast hidden" aria-live="polite">
+            <strong id="gameToastTitle"></strong>
+            <span id="gameToastSubtitle"></span>
+          </div>
+          <div id="tutorialPanel" class="tutorial-layer hidden" aria-live="polite">
+            <div class="tutorial-card" role="dialog" aria-labelledby="tutorialTitle" aria-describedby="tutorialBody">
+              <div class="tutorial-head">
+                <span data-i18n="tutorialEyebrow">시작 안내</span>
+                <strong id="tutorialTitle">Maple Pang</strong>
+              </div>
+              <div class="language-toggle" role="group" aria-label="Language">
+                <button class="language-option active" type="button" data-language="ko">한국어</button>
+                <button class="language-option" type="button" data-language="en">English</button>
+              </div>
+              <div id="tutorialBody" class="tutorial-steps">
+                <div>
+                  <b>1</b>
+                  <span data-i18n="tutorialAim">드래그로 조준하고 손을 떼면 발사됩니다.</span>
+                </div>
+                <div>
+                  <b>2</b>
+                  <span data-i18n="tutorialGoal">같은 몬스터 3개 이상을 맞춰 목표를 채우세요.</span>
+                </div>
+              </div>
+              <button id="tutorialButton" class="tutorial-button" type="button" data-i18n="tutorialStart">시작</button>
+            </div>
+          </div>
+          <div id="overlay" class="overlay hidden">
+            <div class="overlay-card">
+              <p id="overlayTitle">Paused</p>
+              <span id="overlaySubtitle"></span>
+              <div class="overlay-actions">
+                <button id="overlayButton" class="primary-action" type="button">Resume</button>
+                <button id="overlayRetryButton" class="secondary-action hidden" type="button">Retry</button>
+                <button id="leaderboardButton" class="secondary-action hidden" type="button">Leaderboard</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./game.js"></script>
+    <script type="module" src="/src/leaderboard-ui.ts"></script>
+  </body>
+</html>
